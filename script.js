@@ -1,26 +1,35 @@
 
 console.log("Welcome to my Portfolio Website!");
 
-// EmailJS Setup
+// Initialize EmailJS
 emailjs.init({
-    publicKey: "uTDRs5tSV8RIria3e",
+    publicKey: "uTDRs5tSV8RIria3e"
 });
 
-// Contact Form
-const contactForm = document.getElementById("contact-form");
+document.addEventListener("DOMContentLoaded", function () {
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+    const contactForm = document.getElementById("contact-form");
 
-    emailjs.sendForm(
-        "service_portfolio",
-        "template_kbkwxru",
-        this
-    ).then(function() {
-        alert("Message sent successfully!");
-        contactForm.reset();
-    }).catch(function(error) {
-        alert("Message could not be sent. Please try again.");
-        console.log(error);
+    if (!contactForm) {
+        console.log("Contact form not found!");
+        return;
+    }
+
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        emailjs.sendForm(
+           "service_portfolio",
+            "template_kbkwxru",
+            contactForm
+        ).then(function () {
+            alert("Message sent successfully!");
+            contactForm.reset();
+        }).catch(function (error) {
+            alert("Message could not be sent!");
+            console.error("EmailJS Error:", error);
+        });
+
     });
+
 });
