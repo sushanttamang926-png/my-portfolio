@@ -13,7 +13,7 @@ contactForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     emailjs.sendForm(
-        "service_q0dzqbs",
+        "service_portfolio",
         "template_kbkwxru",
         this
     ).then(function() {
